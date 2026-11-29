@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Live monitor · Sentinel Vision{% endblock %}
+{% block heading %}Live monitoring{% endblock %}
+{% block content %}
+<section class="monitor-layout" data-monitor-page>
+  <article class="video-panel">
+    <div class="video-toolbar"><div><span class="status-dot {{ camera.status }}" id="monitor-dot"></span><strong id="monitor-status">{{ camera.status|upper }}</strong><small id="monitor-message">{{ camera.message }}</small></div><div class="video-actions"><button class="primary-button" data-camera-action="start">Start camera</button><button class="ghost-button" data-camera-action="stop">Stop</button></div></div>
+    <div class="stream-frame" id="stream-frame">
+      <img id="live-stream" alt="Processed live camera stream" data-stream-url="{{ url_for('stream_camera') }}">
+      <div class="stream-placeholder" id="stream-placeholder"><span class="camera-grid"></span><strong>Camera feed is idle</strong><p>Start the selected local camera to see YOLO detections here.</p></div>
+    </div>
+    <div class="stream-footer"><span>YOLO bounding boxes and labels are drawn on the server.</span><span id="fps-value">0.0 FPS</span></div>
+  </article>
+  <aside class="monitor-sidebar">
+    <article class="panel compact"><p class="eyebrow">CURRENT FRAME</p><div class="live-count"><strong id="people-value">{{ camera.people_count }}</strong><span>people</span></div><div class="live-count"><strong id="objects-value">{{ camera.object_count }}</strong><span>other objects</span></div></article>
+    <article class="panel compact"><p class="eyebrow">ACTIVE PROFILE</p><dl class="setting-summary"><div><dt>Confidence</dt><dd>{{ (settings.confidence_threshold * 100)|round|int }}%</dd></div><div><dt>Frame interval</dt><dd>Every {{ settings.detection_interval }} frame{% if settings.detection_interval != 1 %}s{% endif %}</dd></div><div><dt>Restricted zone</dt><dd>{% if settings.restricted_zone.enabled %}Enabled{% else %}Disabled{% endif %}</dd></div></dl><a class="text-link" href="{{ url_for('settings') }}">Adjust settings →</a></article>
+    <article class="model-note"><span class="status-dot {{ model.status }}"></span><div><strong>Model: {{ model.status|replace('_', ' ') }}</strong><p>{{ model.message }}</p></div></article>
+  </aside>
+</section>
+{% endblock %}

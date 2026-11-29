@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Analyse files · Sentinel Vision{% endblock %}
+{% block heading %}Analyse recorded files{% endblock %}
+{% block content %}
+<section class="upload-layout" data-upload-page>
+  <article class="panel upload-card">
+    <p class="eyebrow">VIDEO ANALYSIS</p><h2>Upload a recorded video</h2><p class="muted">The server reads the video frame by frame, runs YOLO at the configured interval, logs real detections, and creates an annotated MP4.</p>
+    <form id="video-upload-form" enctype="multipart/form-data">
+      <label class="drop-zone" for="video-input"><input id="video-input" name="video" type="file" accept=".mp4,.avi,.mov,.mkv,.webm"><span class="upload-mark">↑</span><strong>Select a video file</strong><small>MP4, AVI, MOV, MKV or WEBM · up to 250 MB</small></label>
+      <button class="primary-button" type="submit">Upload video</button>
+    </form>
+    <div class="job-status hidden" id="video-job"><div class="progress-track"><i id="video-progress"></i></div><div class="job-details"><strong id="video-job-message"></strong><span id="video-job-counts"></span></div><img class="analysis-preview hidden" id="video-preview" alt="Latest annotated frame from video analysis"><button class="primary-button hidden" id="start-video-analysis" type="button">Start analysis</button></div>
+  </article>
+  <article class="panel upload-card image-card">
+    <p class="eyebrow">IMAGE DETECTION</p><h2>Inspect one image</h2><p class="muted">Optional still-image analysis using the same live YOLO model and alert rules.</p>
+    <form id="image-upload-form" enctype="multipart/form-data"><label class="file-field">Image file<input id="image-input" name="image" type="file" accept=".jpg,.jpeg,.png,.bmp,.webp"></label><button class="ghost-button" type="submit">Run detection</button></form>
+    <div class="image-result hidden" id="image-result"><img id="result-image" alt="Annotated detection result"><p id="image-result-summary"></p><div id="image-detection-list" class="chip-list"></div></div>
+  </article>
+</section>
+<section class="panel video-result hidden" id="video-result"><div class="panel-heading"><div><p class="eyebrow">PROCESSED OUTPUT</p><h2>Annotated video</h2></div><a class="outline-button" id="download-video" href="#">Download MP4</a></div><video id="processed-video" controls></video></section>
+{% endblock %}

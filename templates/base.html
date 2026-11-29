@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}OMG Vision{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>sentinel<span>vision</span></span>
+      </a>
+      <p class="sidebar-label">OPERATIONS</p>
+      <nav>
+        <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>01</span> Overview</a>
+        <a class="nav-link {% if active_page == 'monitor' %}active{% endif %}" href="{{ url_for('monitor') }}"><span>02</span> Live monitor</a>
+        <a class="nav-link {% if active_page == 'upload' %}active{% endif %}" href="{{ url_for('upload') }}"><span>03</span> Analyse files</a>
+        <a class="nav-link {% if active_page == 'history' %}active{% endif %}" href="{{ url_for('history') }}"><span>04</span> Detection history</a>
+        <a class="nav-link {% if active_page == 'alerts' %}active{% endif %}" href="{{ url_for('alerts') }}"><span>05</span> Alerts</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link {% if active_page == 'settings' %}active{% endif %}" href="{{ url_for('settings') }}"><span>06</span> Settings</a>
+        <div class="local-note"><b></b> Local processing<br><small>Flask + YOLO + SQLite</small></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">SECURITY CONSOLE</p>
+          <h1>{% block heading %}{% endblock %}</h1>
+        </div>
+        <div class="header-clock" id="local-clock"></div>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

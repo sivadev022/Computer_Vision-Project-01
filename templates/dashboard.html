@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Overview · Sentinel Vision{% endblock %}
+{% block heading %}Operations overview{% endblock %}
+{% block content %}
+<section class="status-strip" data-dashboard-page>
+  <div class="system-status"><span class="status-dot {{ camera.status }}" id="dashboard-camera-dot"></span><div><small>CAMERA</small><strong id="status-camera">{{ camera.status|upper }}</strong><p id="camera-message">{{ camera.message }}</p></div></div>
+  <div class="system-status"><span class="status-dot {{ model.status }}" id="dashboard-model-dot"></span><div><small>DETECTION MODEL</small><strong id="status-model">{{ model.status|replace('_', ' ')|upper }}</strong><p id="model-message">{{ model.message }}</p></div></div>
+  <a class="outline-button" href="{{ url_for('monitor') }}">Open live monitor <b>→</b></a>
+</section>
+
+<section class="metric-grid">
+  <article class="metric-card"><p>Detection events</p><strong id="summary-detections">{{ summary.total_detections }}</strong><small>Saved detection records</small></article>
+  <article class="metric-card blue"><p>People events</p><strong id="summary-people">{{ summary.people_events }}</strong><small>Tracked people detections</small></article>
+  <article class="metric-card green"><p>Object events</p><strong id="summary-objects">{{ summary.object_events }}</strong><small>Non-person detections</small></article>
+  <article class="metric-card alert"><p>Open alerts</p><strong id="summary-alerts">{{ summary.open_alerts }}</strong><small>Awaiting acknowledgement</small></article>
+</section>
+
+<section class="two-column dashboard-lower">
+  <article class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent events</h2></div><a href="{{ url_for('history') }}">View all</a></div>
+    {% if recent_events %}
+    <div class="event-list">
+      {% for event in recent_events %}
+      <div class="event-row"><span class="event-icon {{ event.event_type }}"></span><div><strong>{{ event.object_class or event.event_type|replace('_', ' ')|title }}</strong><p>{{ event.source }}{% if event.track_id %} · Track #{{ event.track_id }}{% endif %}</p></div><time>{{ event.created_at.replace('T', ' ') }}</time></div>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state">No events have been logged. Start a camera or analyse a file to create real detection records.</div>{% endif %}
+  </article>
+  <article class="panel alert-panel">
+    <div class="panel-heading"><div><p class="eyebrow">RULE ENGINE</p><h2>Recent alerts</h2></div><a href="{{ url_for('alerts') }}">Alert history</a></div>
+    {% if recent_alerts %}
+      {% for alert in recent_alerts %}<div class="alert-row"><span class="severity {{ alert.severity or 'medium' }}"></span><div><strong>{{ alert.alert_message }}</strong><p>{{ alert.created_at.replace('T', ' ') }} · {{ alert.severity or 'medium' }} severity</p></div></div>{% endfor %}
+    {% else %}<div class="empty-state">No alerts yet. Alerts are only created from configured object rules or a restricted-zone entry.</div>{% endif %}
+  </article>
+</section>
+{% endblock %}

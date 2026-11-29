@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Detection history · Sentinel Vision{% endblock %}
+{% block heading %}Detection history{% endblock %}
+{% block content %}
+<section class="panel history-panel">
+  <form class="filter-bar" method="get"><label>Event type<select name="event_type"><option value="">All events</option><option value="detection" {% if selected_event_type == 'detection' %}selected{% endif %}>Detection</option><option value="restricted_zone" {% if selected_event_type == 'restricted_zone' %}selected{% endif %}>Restricted zone</option></select></label><label>Date<input type="date" name="date" value="{{ selected_date }}"></label><button class="ghost-button" type="submit">Apply filters</button><a href="{{ url_for('history') }}">Clear</a><a class="outline-button export" href="{{ url_for('export_events') }}">Export CSV</a></form>
+  {% if events %}
+  <div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Object</th><th>Source</th><th>Confidence</th><th>State</th><th></th></tr></thead><tbody>{% for event in events %}<tr data-event-row="{{ event.id }}"><td>{{ event.created_at.replace('T', ' ') }}</td><td>{{ event.event_type|replace('_', ' ')|title }}</td><td>{{ event.object_class or '—' }}{% if event.track_id %} <small>#{{ event.track_id }}</small>{% endif %}</td><td>{{ event.source }}</td><td>{% if event.confidence is not none %}{{ (event.confidence * 100)|round|int }}%{% else %}—{% endif %}</td><td>{% if event.is_alert %}<span class="tag {{ event.severity or 'medium' }}">{{ event.severity or 'alert' }}</span>{% else %}<span class="tag neutral">logged</span>{% endif %}</td><td class="table-actions"><button class="small-button" data-event-detail="{{ event.id }}">Details</button><button class="small-button danger" data-delete-event="{{ event.id }}">Delete</button></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="empty-state large">No matching events. Detection history is populated only when the system analyses a camera, video, or image.</div>{% endif %}
+</section>
+<dialog id="event-dialog"><button class="dialog-close" data-close-dialog>×</button><div id="event-dialog-content"></div></dialog>
+{% endblock %}

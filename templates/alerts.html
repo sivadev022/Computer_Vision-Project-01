@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Alerts · Sentinel Vision{% endblock %}
+{% block heading %}Alert history{% endblock %}
+{% block content %}
+<section class="panel alerts-page"><div class="panel-heading"><div><p class="eyebrow">ACTUAL RULE TRIGGERS</p><h2>Detection and restricted-zone alerts</h2></div><a class="outline-button" href="{{ url_for('settings') }}">Configure rules</a></div>
+{% if alerts %}<div class="alert-list">{% for alert in alerts %}<article class="alert-card {% if alert.acknowledged %}acknowledged{% endif %}"><span class="severity {{ alert.severity or 'medium' }}"></span><div class="alert-content"><div><span class="tag {{ alert.severity or 'medium' }}">{{ alert.severity or 'medium' }}</span>{% if alert.acknowledged %}<span class="ack-tag">Acknowledged</span>{% endif %}</div><h3>{{ alert.alert_message or 'Detection alert' }}</h3><p>{{ alert.created_at.replace('T', ' ') }} · {{ alert.source }}{% if alert.object_class %} · {{ alert.object_class }}{% endif %}</p>{% if alert.screenshot_path %}<a class="text-link" target="_blank" href="{{ url_for('static', filename=alert.screenshot_path) }}">Open captured frame →</a>{% endif %}</div>{% if not alert.acknowledged %}<button class="ghost-button" data-ack-alert="{{ alert.id }}">Acknowledge</button>{% endif %}</article>{% endfor %}</div>
+{% else %}<div class="empty-state large">No alerts have been triggered. This is expected until a selected alert class is detected or a person enters an enabled restricted zone.</div>{% endif %}</section>
+{% endblock %}
